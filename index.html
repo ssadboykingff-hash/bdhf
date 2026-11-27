@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDHF - Bangladesh Human Foundation | চ্যারিটি অর্গানাইজেশন</title>
+    <!-- Google Fonts: Hind Siliguri for Bangla -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f766e;      /* গাঢ় সবুজ-নীল */
+            --primary-dark: #115e59;
+            --accent: #f59e0b;       /* কমলা/সোনালি */
+            --light-bg: #f8fafc;
+            --dark-text: #1e293b;
+            --gray-text: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark-text);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-donate {
+            background: var(--accent);
+            color: var(--white) !important;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+
+        .btn-donate:hover {
+            background: #d97706;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 118, 110, 0.85), rgba(17, 94, 89, 0.9)), 
+                        url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1500&q=80') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 110px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-outline {
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #d97706;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* General Sections */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--gray-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+        }
+
+        .about-text p {
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        /* Programs / Causes */
+        .bg-light {
+            background-color: var(--light-bg);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--gray-text);
+        }
+
+        /* Stats Banner */
+        .stats {
+            background: var(--primary);
+            color: var(--white);
+            padding: 50px 20px;
+        }
+
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        /* Donation Box */
+        .donate-box {
+            background: var(--white);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--primary);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .method {
+            background: var(--light-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .method strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Contact & Footer */
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #1e293b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo"><i class="fa-solid fa-hand-holding-heart"></i> BDHF <span>ORG</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                <li><a href="#programs">কার্যক্রম</a></li>
+                <li><a href="#volunteer">স্বেচ্ছাসেবক</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+                <li><a href="#donate" class="btn-donate">ডোনেট করুন</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>মানবতার সেবায় BDHF অর্গানাইজেশন</h1>
+            <p>অসহায় ও সুবিধাবঞ্চিত মানুষের মুখে হাসি ফোটাতে এবং একটি সুন্দর সমাজ গড়তে আমরা কাজ করে যাচ্ছি। আপনার সামান্য সহযোগিতা বদলে দিতে পারে একটি জীবন।</p>
+            <div class="hero-btns">
+                <a href="#donate" class="btn-primary">এখনই অনুদান দিন</a>
+                <a href="#programs" class="btn-outline">আমাদের কার্যক্রম দেখুন</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="BDHF Charity Work">
+                </div>
+                <div class="about-text">
+                    <h3>আমরা কারা এবং আমাদের লক্ষ্য</h3>
+                    <p><strong>BDHF (Bangladesh Human Foundation)</strong> একটি অলাভজনক ও স্বেচ্ছাসেবী দাতব্য সংস্থা। দেশের প্রান্তিক পর্যায়ের দরিদ্র মানুষ, এতিম শিশু এবং দুর্যোগকবলিত পরিবারের পাশে দাঁড়ানোই আমাদের মূল উদ্দেশ্য।</p>
+                    <p>স্বচ্ছতা ও জবাবদিহিতার সাথে আমরা অনুদানের প্রতিটি টাকা সরাসরি প্রকৃত অভাবী মানুষের কল্যাণে ব্যয় করে থাকি।</p>
+                    <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:10px;">আমাদের সাথে যুক্ত হোন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের প্রধান কার্যক্রম</h2>
+                <p>সমাজের বিভিন্ন স্তরে আমরা যেসব মানবিক প্রকল্প পরিচালনা করছি</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fa-solid fa-bowl-food"></i>
+                    <h3>খাদ্য ও ত্রাণ বিতরণ</h3>
+                    <p>বন্যা, শীত ও বিভিন্ন প্রাকৃতিক দুর্যোগে অসহায় পরিবারের মাঝে নিয়মিত খাদ্যসামগ্রী ও শীতবস্ত্র বিতরণ।</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <h3>সুবিধাবঞ্চিতদের শিক্ষা</h3>
+                    <p>দরিদ্র ও পথশিশুদের মাঝে বিনামূল্যে বই, খাতা, শিক্ষা উপকরণ এবং বৃত্তি প্রদান কর্মসূচি।</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <h3>ফ্রি মেডিকেল ক্যাম্প</h3>
+                    <p>প্রত্যন্ত অঞ্চলে বিনামূল্যে স্বাস্থ্যসেবা, রক্তদান কর্মসূচি এবং জরুরি ওষুধ সরবরাহ।</p>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <h3>স্বাবলম্বী প্রকল্প</h3>
+                    <p>বেকার যুবক ও অসহায় নারীদের কর্মসংস্থানের জন্য সেলাই মেশিন, রিকশা ও ক্ষুদ্র ব্যবসার পুঁজি প্রদান।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>৫,০০০+</h3>
+                <p>উপকৃত পরিবার</p>
+            </div>
+            <div class="stat-item">
+                <h3>১২০+</h3>
+                <p>সক্রিয় স্বেচ্ছাসেবক</p>
+            </div>
+            <div class="stat-item">
+                <h3>৩৫+</h3>
+                <p>সফল প্রকল্প</p>
+            </div>
+            <div class="stat-item">
+                <h3>১৫+</h3>
+                <p>জেলায় কার্যক্রম</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate">
+        <div class="container">
+            <div class="section-title">
+                <h2>অনুদান পাঠান (Donate)</h2>
+                <p>আপনার যাকাত, সাদাকাহ বা সাধারণ অনুদান নিচের মাধ্যমগুলোতে পাঠাতে পারেন</p>
+            </div>
+            <div class="donate-box">
+                <h3>সরাসরি পেমেন্ট মাধ্যম</h3>
+                <p style="color: var(--gray-text); margin-top: 5px;">অনুদান পাঠানোর পর রেফারেন্সে আপনার নাম অথবা প্রজেক্টের নাম উল্লেখ করুন।</p>
+                
+                <div class="payment-methods">
+                    <div class="method">
+                        <strong><i class="fa-solid fa-mobile-screen"></i> বকাশ (bKash Personal/Merchant)</strong>
+                        <span>017XX-XXXXXX</span>
+                    </div>
+                    <div class="method">
+                        <strong><i class="fa-solid fa-mobile-screen-button"></i> নগদ (Nagad)</strong>
+                        <span>018XX-XXXXXX</span>
+                    </div>
+                    <div class="method">
+                        <strong><i class="fa-solid fa-building-columns"></i> ব্যাংক অ্যাকাউন্ট</strong>
+                        <span>A/C Name: BDHF Organization<br>A/C No: 1234567890<br>Islami Bank Bangladesh PLC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>BDHF Organization</h4>
+                <p>মানবতার কল্যাণে নিবেদিত একটি সামাজিক ও দাতব্য সংগঠন।</p>
+            </div>
+            <div class="footer-col">
+                <h4>গুরুত্বপূর্ণ লিংক</h4>
+                <a href="#about">আমাদের সম্পর্কে</a>
+                <a href="#programs">চলমান প্রজেক্ট</a>
+                <a href="#donate">ডোনেশন পলিসি</a>
+            </div>
+            <div class="footer-col">
+                <h4>যোগাযোগ</h4>
+                <p><i class="fa-solid fa-location-dot"></i> ঢাকা, বাংলাদেশ</p>
+                <p><i class="fa-solid fa-phone"></i> +880 17XX-XXXXXX</p>
+                <p><i class="fa-solid fa-envelope"></i> info@bdhforg.org</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; ২০২৬ BDHF Organization. সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+</body>
+                      </html>
